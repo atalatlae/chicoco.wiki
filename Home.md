@@ -8,5 +8,5 @@ In the follow sección you can find the description for all classes in the core/
 1. [Application class](wiki/core-Application.php)
 2. [Controller class](wiki/core-Controller.php)
 3. [Doa class](wiki/core-Dao.php)
-4. [Database class](core-DataBase.php)
-5. [Init class](core-Init.php)
+4. [Database class](wiki/core-DataBase.php)
+5. [Init class](wiki/core-Init.php)
