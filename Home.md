@@ -2,6 +2,11 @@ Welcome to the chicoco wiki!
 
 Here you can find the basic documentation to start using **chicoco framework**.
 
+### Getting Started
+
+1. [Spanish](wiki/GettinStarted-Spanish)
+2. English
+
 ### The main classes
 In the follow sección you can find the description for all classes in the core/ directory. This classes are responsible for the basic framework functions.
 
