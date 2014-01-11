@@ -1,0 +1,180 @@
+En esta guia se describe como comenzar a usar chicoco framework.
+
+=Configuracion del servidor web.=
+
+Para poder utilizar adecuadamente chicoco, es necesario que el servidor web
+disponga de la configuracion necesaria para poder utilizar archivos
+".htaccess" en el directorio public del framework. Para ello usaremos como
+ejemplo el directorio "/var/www/" como directorio de instalacion. En el
+servidor web se debe realizar la siguiente configuracion.
+
+ <VirtualHost *:80>
+ 	ServerName www.example.com
+ 	DocumentRoot /var/www/chicoco/public
+ </VirtualHost>
+
+Con esta configuracion le decimos al servidor web que el "example.com" estara
+ubicado en el directorio "/var/www/chicoco/public". Luego debemos agregar la
+configuracion para que el directorio "public" soporte configuraciones mediante
+".htaccess". Para ello agregamos la siguiente configuracion:
+
+ <Directory /var/www/chicoco/public>
+ 	DirectoryIndex index.php
+ 	AllowOverride All
+ 	Order allow,deny
+ 	Allow from all
+ </Directory>
+
+Toda la configuracion deberia verse mas o menos asi
+
+ <VirtualHost *:80>
+  	ServerName www.example.com
+  	DocumentRoot /var/www/chicoco/public 
+ 	<Directory /var/www/chicoco/public>
+ 		DirectoryIndex index.php
+ 		AllowOverride All
+ 		Order allow,deny
+ 		Allow from all
+ 	</Directory>
+ </VirtualHost>
+
+Una vez reiniciado el servidor para que aplique la nueva configuracion ya
+deberias poder acceder a "www.example.com" y ver la pagina de inicio.
+Para mas informacion sobre como configurar apache para soportar ".htaccess"
+puedes visitar http://httpd.apache.org/docs/current/howto/htaccess.html
+
+=Creando el primer Modulo.=
+
+En chicoco framework un modulo es un parte de la aplicacion o sitio web que se
+encarga de proveer un grupo de funcionalidades concretas. Esta compuesto
+generalmente de un o mas Controller o controlador, que es una clase php que
+contiene toda la logica, validaciones y llamadas a otras clases para poder
+realizar lo que queremos, un o mas Model o modelo, que tendra los accesos a
+base de datos y consultas Sql y una o mas View o vista que sera donde se
+muestre la informacion. Dentro de los archivos que vienen incluidos en el
+framework es posible encontrar varios ejemplos basicos de como realizar ciertas
+tareas usando las clases que ya existen en el. Lo primero que haremos sera
+crear un Controller que nos permita mostrar la hora actual en la pagina. Para
+ello crearemos el modulo "Time" que contendra los siguientes archivos.
+
+* controller/TimeController.php
+* view/Time/Index.phtml
+
+Estos archivos se deben crear en el directorio "controller/" y "view/Time"
+correspondientemente (El directorio "Time", dentro del directorio "view/" no
+existe por lo que debe ser creado). En este ejemplo no usaremos acceso a base
+de datos por lo que no sera necesario hacer uso de un Model.
+
+==El Controller.==
+
+El Controller es una clase PHP que extiende la clase "core/Controller" la cual
+provee la base para poder llamar a otras clases y obtener datos desde otras
+fuentes, como por ejemplo parametros enviados por GET o POST. Inicialmente
+nuestra clase se llamara Time y deberia tener una estructura parecida a esto:
+
+ <?php
+ class TimeController extends Controller
+ {
+     public function IndexAction() {
+     }
+ }
+
+Es necesario que el nombre del archivo que contendra la clase "Time" se llame
+"TimeController.php" en caso de no hacerse correctamente la clase no cargara
+correctamente.
+
+En las lineas de codigo anteriores se declara la clase TimeController la cual
+hereda desde la clase Controller, esta ultima es parte del codigo de chicoco
+framework. Luego, el metodo IndexAction es el que se ejecutara cada vez que se
+llame a la direccion "www.example.com/Time/" o "www.example.com/Time/Index".
+Dentro de este metodo de la clase Time agregaremos un poco mas de codigo para
+que podamos mostrar la hora actual.
+
+ <?php
+ 
+ class TimeController extends Controller
+ {
+ 	public function IndexAction() {
+ 		$currentTime = date('Y-m-d H:i:s');
+ 		$this->setViewVar('currentTime', $currentTime);
+ 		$this->render();
+ 	}
+ }
+
+Este codigo muestra como quedara la clase y el metodo IndexAction. En la
+primera linea del metodo IndexAction se obtiene la hora actual usando la
+funcion de PHP date, luego usamos el metodo "setViewVar()" el cual nos permite
+agregar variables a nuestra View. El primer parametro del metodo indica el
+nombre que tendra la variable en la vista y el segundo parametro indica su
+valor. Finalmente usamos el metodo "render()" el cual se encarga de llamar la
+View.
+
+En este momento, si llamamos a la direccion "www.example.com/Time/" deberiamos
+recibir un mensaje de advertencia como este:
+
+ Warning: include(view/Time/Index.phtml) [function.include]: failed to open stream
+
+El cual nos indica que no hemos creado aun el archivo View necesario para
+mostrar los datos.
+
+==La View.==
+
+La View o vista consiste en un archivo PHP que contendra todo el codigo html
+que se desea utilizar para mostrar de la forma que deseamos, la informacion y
+datos obtenidos desde el Controller. Para poder mostrar una variable en la
+View, es necesario que estas sean enviadas desde el Controller mediante el
+metodo "setViewVar()". Para este ejemplo nuestra vista conendra el siguiente
+codigo.
+
+ <h3>The current time is: <?php echo $currentTime; ?></h3>
+
+En el caso de los archivos de vista no hace falta agregar las cabeceras HTML,
+pues chicoco framework automaticamente dispone de un "layout" por defecto que
+las contiene (este comportamiento puede ser cambiado lo cual veremos mas
+adelante).
+
+Con esto ya hemos terminado nuestro primer modulo, el cual tiene solamente una
+accion la cual nos permite mostrar la fecha y hora actual.
+
+==Agregando mas acciones al modulo.==
+
+Cada modulo soporta mas de una accion. Por ejemplo si continuamos trabajando
+con el modulo "Time" es posible agregar mas acciones. Por defecto nuestro
+modulo mostrara la fecha y la hora actual pero si ademas quisieramos mostrar
+solo la fecha o solo la hora, podriamos crear dos nuevas accione en el modulo.
+Esto se hace agregando nuevos metodos en nuestra clase TimeController.
+
+ <?php
+ class TimeController extends Controller
+ {
+ 	public function IndexAction() {
+ 		$currentTime = date('Y-m-d H:i:s');
+ 		$this->setViewVar('currentTime', $currentTime);
+ 		$this->render();
+ 	}
+ 	public function DateAction() {
+ 		$currentDate = date('Y-m-d');
+ 		$this->setViewVar('currentDate', $currentDate);
+ 		$this->render();
+ 	}
+ 	public function HourAction() {
+ 		$currentHour = date('H:i:s');
+ 		$this->setViewVar('currentHour', $currentHour);
+ 		$this->render();
+ 	}
+ }
+
+Luego necesitamos agregar dos nuevas View asociadas a cada una de las
+acciones. Los archivos son:
+
+*view/Time/Date.phtml
+
+ <h3>The current date is: <?php echo $currentDate; ?></h3>
+
+*view/Time/Hour.phtml
+
+ <h3>The current time is: <?php echo $currentHour; ?></h3>
+
+Hemos agregado dos nuevos metodos los cuales automaticamente se transforman en
+dos nuevas acciones. Ahora podemos cargar la direccion
+"www.example.com/Time/Date/" o "www.example.com/Time/Hour/".
