@@ -4,7 +4,7 @@ Here you can find the basic documentation to start using **chicoco framework**.
 
 ### Getting Started
 
-1. [Spanish](wiki/GettingStarted-Spanish)
+1. [Spanish](wiki/Getting-Started-Spanish)
 2. English
 
 ### The main classes
