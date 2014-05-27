@@ -1,21 +1,21 @@
 En esta guia se describe como comenzar a usar chicoco framework.
 
-=Configuracion del servidor web.=
+=Configuración del servidor web.=
 
 Para poder utilizar adecuadamente chicoco, es necesario que el servidor web
-disponga de la configuracion necesaria para poder utilizar archivos
+disponga de la configuración necesaria para poder utilizar archivos
 ".htaccess" en el directorio public del framework. Para ello usaremos como
-ejemplo el directorio "/var/www/" como directorio de instalacion. En el
-servidor web se debe realizar la siguiente configuracion.
+ejemplo el directorio "/var/www/" como directorio de instalación. En el
+servidor web se debe realizar la siguiente configuración.
 
  <VirtualHost *:80>
  	ServerName www.example.com
  	DocumentRoot /var/www/chicoco/public
  </VirtualHost>
 
-Con esta configuracion le decimos al servidor web que el "example.com" estara
+Con esta configuración le decimos al servidor web que "example.com" estará
 ubicado en el directorio "/var/www/chicoco/public". Luego debemos agregar la
-configuracion para que el directorio "public" soporte configuraciones mediante
+configuración para que el directorio "public" soporte configuraciones mediante
 ".htaccess". Para ello agregamos la siguiente configuracion:
 
  <Directory /var/www/chicoco/public>
@@ -25,7 +25,7 @@ configuracion para que el directorio "public" soporte configuraciones mediante
  	Allow from all
  </Directory>
 
-Toda la configuracion deberia verse mas o menos asi
+Toda la configuración debería verse más o menos así
 
  <VirtualHost *:80>
   	ServerName www.example.com
@@ -38,39 +38,39 @@ Toda la configuracion deberia verse mas o menos asi
  	</Directory>
  </VirtualHost>
 
-Una vez reiniciado el servidor para que aplique la nueva configuracion ya
-deberias poder acceder a "www.example.com" y ver la pagina de inicio.
-Para mas informacion sobre como configurar apache para soportar ".htaccess"
+Una vez reiniciado el servidor para que aplique la nueva configuración ya
+deberías poder acceder a "www.example.com" y ver la página de inicio.
+Para más información sobre como configurar apache para soportar ".htaccess"
 puedes visitar http://httpd.apache.org/docs/current/howto/htaccess.html
 
-=Creando el primer Modulo.=
+=Creando el primer Módulo.=
 
-En chicoco framework un modulo es un parte de la aplicacion o sitio web que se
+En chicoco framework un módulo es un parte de la aplicación o sitio web que se
 encarga de proveer un grupo de funcionalidades concretas. Esta compuesto
-generalmente de un o mas Controller o controlador, que es una clase php que
-contiene toda la logica, validaciones y llamadas a otras clases para poder
-realizar lo que queremos, un o mas Model o modelo, que tendra los accesos a
-base de datos y consultas Sql y una o mas View o vista que sera donde se
-muestre la informacion. Dentro de los archivos que vienen incluidos en el
-framework es posible encontrar varios ejemplos basicos de como realizar ciertas
-tareas usando las clases que ya existen en el. Lo primero que haremos sera
-crear un Controller que nos permita mostrar la hora actual en la pagina. Para
-ello crearemos el modulo "Time" que contendra los siguientes archivos.
+generalmente de un o más Controller o controlador, que es una clase php que
+contiene toda la lógica, validaciones y llamadas a otras clases para poder
+realizar lo que queremos, uno más Model o modelo, que tendrá los accesos a
+base de datos y consultas Sql y una o más View o vista que será donde se
+muestre la información. Dentro de los archivos que vienen incluidos en el
+framework es posible encontrar varios ejemplos básicos de como realizar ciertas
+tareas usando las clases que ya existen en el. Lo primero que haremos será
+crear un Controller que nos permita mostrar la hora actual en la página. Para
+ello crearemos el modulo "Time" que contendrá los siguientes archivos.
 
 * controller/TimeController.php
 * view/Time/Index.phtml
 
 Estos archivos se deben crear en el directorio "controller/" y "view/Time"
-correspondientemente (El directorio "Time", dentro del directorio "view/" no
+respectivamente (El directorio "Time", dentro del directorio "view/" no
 existe por lo que debe ser creado). En este ejemplo no usaremos acceso a base
-de datos por lo que no sera necesario hacer uso de un Model.
+de datos por lo que no será necesario hacer uso de un Model.
 
 ==El Controller.==
 
 El Controller es una clase PHP que extiende la clase "core/Controller" la cual
 provee la base para poder llamar a otras clases y obtener datos desde otras
-fuentes, como por ejemplo parametros enviados por GET o POST. Inicialmente
-nuestra clase se llamara Time y deberia tener una estructura parecida a esto:
+fuentes, como por ejemplo parámetros enviados por GET o POST. Inicialmente
+nuestra clase se llamará Time y debería tener una estructura parecida a esto:
 
  <?php
  class TimeController extends Controller
@@ -80,14 +80,14 @@ nuestra clase se llamara Time y deberia tener una estructura parecida a esto:
  }
 
 Es necesario que el nombre del archivo que contendra la clase "Time" se llame
-"TimeController.php" en caso de no hacerse correctamente la clase no cargara
+"TimeController.php" en caso de no hacerse correctamente la clase no cargará
 correctamente.
 
-En las lineas de codigo anteriores se declara la clase TimeController la cual
-hereda desde la clase Controller, esta ultima es parte del codigo de chicoco
-framework. Luego, el metodo IndexAction es el que se ejecutara cada vez que se
+En las lineas de código anteriores se declara la clase TimeController la cual
+hereda desde la clase Controller, esta última es parte del código de chicoco
+framework. Luego, el método IndexAction es el que se ejecutara cada vez que se
 llame a la direccion "www.example.com/Time/" o "www.example.com/Time/Index".
-Dentro de este metodo de la clase Time agregaremos un poco mas de codigo para
+Dentro de este método de la clase Time agregaremos un poco más de código para
 que podamos mostrar la hora actual.
 
  <?php
@@ -101,12 +101,12 @@ que podamos mostrar la hora actual.
  	}
  }
 
-Este codigo muestra como quedara la clase y el metodo IndexAction. En la
-primera linea del metodo IndexAction se obtiene la hora actual usando la
-funcion de PHP date, luego usamos el metodo "setViewVar()" el cual nos permite
-agregar variables a nuestra View. El primer parametro del metodo indica el
-nombre que tendra la variable en la vista y el segundo parametro indica su
-valor. Finalmente usamos el metodo "render()" el cual se encarga de llamar la
+Este código muestra como quedará la clase y el método IndexAction. En la
+primera linea del método IndexAction se obtiene la hora actual usando la
+funcion de PHP date, luego usamos el método "setViewVar()" el cual nos permite
+agregar variables a nuestra View. El primer parámetro del método indica el
+nombre que tendrá la variable en la vista y el segundo parámetro indica su
+valor. Finalmente usamos el método "render()" el cual se encarga de llamar la
 View.
 
 En este momento, si llamamos a la direccion "www.example.com/Time/" deberiamos
@@ -130,19 +130,19 @@ codigo.
 
 En el caso de los archivos de vista no hace falta agregar las cabeceras HTML,
 pues chicoco framework automaticamente dispone de un "layout" por defecto que
-las contiene (este comportamiento puede ser cambiado lo cual veremos mas
+las contiene (este comportamiento puede ser cambiado lo cual veremos más
 adelante).
 
 Con esto ya hemos terminado nuestro primer modulo, el cual tiene solamente una
 accion la cual nos permite mostrar la fecha y hora actual.
 
-==Agregando mas acciones al modulo.==
+==Agregando más acciones al módulo.==
 
-Cada modulo soporta mas de una accion. Por ejemplo si continuamos trabajando
-con el modulo "Time" es posible agregar mas acciones. Por defecto nuestro
-modulo mostrara la fecha y la hora actual pero si ademas quisieramos mostrar
-solo la fecha o solo la hora, podriamos crear dos nuevas accione en el modulo.
-Esto se hace agregando nuevos metodos en nuestra clase TimeController.
+Cada módulo soporta más de una acción. Por ejemplo si continuamos trabajando
+con el modulo "Time" es posible agregar más acciones. Por defecto nuestro
+módulo mostrará la fecha y la hora actual pero si además quisieramos mostrar
+sólo la fecha o sólo la hora, podriamos crear dos nuevas accione en el módulo.
+Esto se hace agregando nuevos métodos en nuestra clase TimeController.
 
  <?php
  class TimeController extends Controller
@@ -175,6 +175,6 @@ acciones. Los archivos son:
 
  <h3>The current time is: <?php echo $currentHour; ?></h3>
 
-Hemos agregado dos nuevos metodos los cuales automaticamente se transforman en
-dos nuevas acciones. Ahora podemos cargar la direccion
+Hemos agregado dos nuevos métodos los cuales automáticamente se transforman en
+dos nuevas acciones. Ahora podemos cargar la dirección
 "www.example.com/Time/Date/" o "www.example.com/Time/Hour/".
