@@ -7,7 +7,7 @@ Here you can find the basic documentation to start using **chicoco framework**.
 1. [Spanish](wiki/Getting-Started-Spanish)
 2. English
 
-### The main classes
+### The core classes
 In the follow sección you can find the description for all classes in the core/ directory. This classes are responsible for the basic framework functions.
 
 1. [Application class](wiki/core-Application.php)
