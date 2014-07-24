@@ -73,7 +73,7 @@ fuentes, como por ejemplo parámetros enviados por GET o POST. Inicialmente
 nuestra clase se llamará Time y debería tener una estructura parecida a esto:
 
  <?php
- class TimeController extends Controller
+ class TimeController extends Chicoco\Controller
  {
      public function IndexAction() {
      }
@@ -92,7 +92,7 @@ que podamos mostrar la hora actual.
 
  <?php
  
- class TimeController extends Controller
+ class TimeController extends Chicoco\Controller
  {
  	public function IndexAction() {
  		$currentTime = date('Y-m-d H:i:s');
