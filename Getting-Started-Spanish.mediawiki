@@ -123,7 +123,7 @@ La View o vista consiste en un archivo PHP que contendra todo el codigo html
 que se desea utilizar para mostrar de la forma que deseamos, la informacion y
 datos obtenidos desde el Controller. Para poder mostrar una variable en la
 View, es necesario que estas sean enviadas desde el Controller mediante el
-metodo "setViewVar()". Para este ejemplo nuestra vista conendra el siguiente
+metodo "setViewVar()". Para este ejemplo nuestra vista contendra el siguiente
 codigo.
 
  <h3>The current time is: <?php echo $currentTime; ?></h3>
@@ -134,18 +134,18 @@ las contiene (este comportamiento puede ser cambiado lo cual veremos más
 adelante).
 
 Con esto ya hemos terminado nuestro primer modulo, el cual tiene solamente una
-accion la cual nos permite mostrar la fecha y hora actual.
+accion, que es mostrar la fecha y hora actual.
 
 ==Agregando más acciones al módulo.==
 
 Cada módulo soporta más de una acción. Por ejemplo si continuamos trabajando
 con el modulo "Time" es posible agregar más acciones. Por defecto nuestro
-módulo mostrará la fecha y la hora actual pero si además quisieramos mostrar
-sólo la fecha o sólo la hora, podriamos crear dos nuevas accione en el módulo.
+módulo mostrará la fecha y hora actual pero si además quisieramos mostrar
+sólo la fecha o sólo la hora, podremos crear dos nuevas accione en el módulo.
 Esto se hace agregando nuevos métodos en nuestra clase TimeController.
 
  <?php
- class TimeController extends Controller
+ class TimeController extends Chicoco\Controller
  {
  	public function IndexAction() {
  		$currentTime = date('Y-m-d H:i:s');
