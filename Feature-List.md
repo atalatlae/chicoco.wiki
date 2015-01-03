@@ -11,7 +11,7 @@ Chicoco's DAO allow the use of prepared SQL it's possible set params into de SQL
 * **addParam($key, $value, $type = PDO::PARAM_STR)**: Add one param identified by "_key_" with value "_value_" and type "_type_". The type must be one of the [PDO::PARAM_*](http://php.net/manual/en/pdo.constants.php) constants.
 * **clearParams()**: clear all params added previously.
 
-See the following example, that search an specific user with the user_id:
+The following example search an specific user with his or her user_id:
 
     class UserDao extends Chicoco\Dao
     {
