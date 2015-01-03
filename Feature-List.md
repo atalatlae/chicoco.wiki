@@ -8,8 +8,22 @@ Chicoco's database abstraction, DAO (data access object), implement a singleton 
 
 Chicoco's DAO allow the use of prepared SQL it's possible set params into de SQL commands
 
-* **addParam($key, $value, $type = PDO::PARAM_STR)**: Add one param identified by "key" with value "value" and type "type". The type must be one of the [PDO::PARAM_*](http://php.net/manual/en/pdo.constants.php) constants. See the follow example.
+* **addParam($key, $value, $type = PDO::PARAM_STR)**: Add one param identified by "key" with value "value" and type "type". The type must be one of the [PDO::PARAM_*](http://php.net/manual/en/pdo.constants.php) constants.
 * **clearParams()**: clear all params added previously.
+
+See the following example:
+
+    class UserDao extends Chicoco\Dao
+    {
+         public function getUser($user_id) {
+            $this->setSql('SELECT * FROM user WHERE user_id = :user_id');
+            $this->clearParams();
+            $this->addParam(':user_id', $user_id, PDO::PARAM_INT);
+            $this->doSelect();
+            return $this->_result;
+        }
+    }
+
 
 ### Conecting to database
 To connect to database is necesary define the host, user and password into the configuration file placed in **conf/** directory.
